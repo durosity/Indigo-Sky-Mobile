@@ -49,7 +49,7 @@
         <ConfigUI>
             <Field id="accountDeviceId" type="menu" defaultValue="">
                 <Label>Sky Account</Label>
-                <List class="indigo.devices" filter="com.durosity.skymobile.skyAccount"/>
+                <List class="indigo.devices" filter="com.durosity.indigoplugin.skymobile.skyAccount"/>
             </Field>
             <Field id="sep1" type="separator"/>
             <Field id="simPlanId" type="menu" defaultValue="">

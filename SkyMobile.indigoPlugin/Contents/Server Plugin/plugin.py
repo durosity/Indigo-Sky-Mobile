@@ -17,7 +17,7 @@ from datetime import datetime
 # Constants
 ###############################################################################
 
-PLUGIN_ID       = "com.durosity.skymobile"
+PLUGIN_ID       = "com.durosity.indigoplugin.skymobile"
 PLUGIN_VERSION  = "2.00.0"
 
 SKYPORT_URL     = "https://skyport.sky.com/"
@@ -1392,7 +1392,7 @@ class Plugin(indigo.PluginBase):
         plan_lookup = {p["id"]: p for p in plans}
 
         # Walk all SIM devices in Indigo and update matching ones
-        for sim_dev in indigo.devices.iter("com.durosity.skymobile.skyMobileSim"):
+        for sim_dev in indigo.devices.iter("com.durosity.indigoplugin.skymobile.skyMobileSim"):
             sim_props   = sim_dev.pluginProps
             account_ref = str(sim_props.get("accountDeviceId", ""))
             plan_id     = sim_props.get("simPlanId", "").strip()
@@ -1660,7 +1660,7 @@ class Plugin(indigo.PluginBase):
 
     def refreshAllAccounts(self, valuesDict=None, typeId=None):
         """Menu item: force refresh all Sky Account devices."""
-        for dev in indigo.devices.iter("com.durosity.skymobile.skyAccount"):
+        for dev in indigo.devices.iter("com.durosity.indigoplugin.skymobile.skyAccount"):
             self._do_refresh(dev)
         return True
 
@@ -1675,7 +1675,7 @@ class Plugin(indigo.PluginBase):
     def getAccountDeviceList(self, filter="", values_dict=None, type_id="", target_id=0):
         """Populate account device dropdown in menu dialogs."""
         result = []
-        for dev in indigo.devices.iter("com.durosity.skymobile.skyAccount"):
+        for dev in indigo.devices.iter("com.durosity.indigoplugin.skymobile.skyAccount"):
             result.append((str(dev.id), dev.name))
         return result
 
@@ -1702,7 +1702,7 @@ class Plugin(indigo.PluginBase):
 
         if not account_dev_id or account_dev_id == "none":
             # Last resort — use the first account device found
-            for dev in indigo.devices.iter("com.durosity.skymobile.skyAccount"):
+            for dev in indigo.devices.iter("com.durosity.indigoplugin.skymobile.skyAccount"):
                 account_dev_id = str(dev.id)
                 break
 

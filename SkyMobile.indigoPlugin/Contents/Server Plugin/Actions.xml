@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Actions>
 
-    <Action id="rollDataToSim" deviceFilter="com.durosity.skymobile.skyAccount">
+    <Action id="rollDataToSim" deviceFilter="com.durosity.indigoplugin.skymobile.skyAccount">
         <Name>Roll Piggybank Data to SIM</Name>
         <CallbackMethod>rollDataToSim</CallbackMethod>
         <ConfigUI>
             <Field id="targetSimDeviceId" type="menu">
                 <Label>Target SIM</Label>
-                <List class="indigo.devices" filter="com.durosity.skymobile.skyMobileSim"/>
+                <List class="indigo.devices" filter="com.durosity.indigoplugin.skymobile.skyMobileSim"/>
             </Field>
             <Field id="amountGb" type="textfield" defaultValue="1">
                 <Label>Amount (GB)</Label>
@@ -15,7 +15,7 @@
         </ConfigUI>
     </Action>
 
-    <Action id="refreshAccount" deviceFilter="com.durosity.skymobile.skyAccount">
+    <Action id="refreshAccount" deviceFilter="com.durosity.indigoplugin.skymobile.skyAccount">
         <Name>Refresh Account Data</Name>
         <CallbackMethod>refreshAccount</CallbackMethod>
         <ConfigUI>

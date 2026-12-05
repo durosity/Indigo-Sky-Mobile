@@ -25,7 +25,7 @@
             </Field>
             <Field id="accountDeviceId" type="menu">
                 <Label>Sky Account</Label>
-                <List class="indigo.devices" filter="com.durosity.skymobile.skyAccount"/>
+                <List class="indigo.devices" filter="com.durosity.indigoplugin.skymobile.skyAccount"/>
             </Field>
             <Field id="cookieString" type="textfield">
                 <Label>Cookie Header Value</Label>
