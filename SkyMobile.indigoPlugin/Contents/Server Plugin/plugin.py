@@ -18,7 +18,7 @@ from datetime import datetime
 ###############################################################################
 
 PLUGIN_ID       = "com.durosity.indigoplugin.skymobile"
-PLUGIN_VERSION  = "2.00.0"
+PLUGIN_VERSION  = "2.00.1"
 
 SKYPORT_URL     = "https://skyport.sky.com/"
 LOGIN_URL       = "https://www.sky.com/sign-in"
