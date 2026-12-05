@@ -15,6 +15,11 @@
 	<key>CFBundleVersion</key>
 	<string>2.00.0</string>
 	<key>CFBundleURLTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>https://github.com/durosity/Indigo-Sky-Mobile</string>
+		</dict>
+	</array>
 </dict>
 </plist>
