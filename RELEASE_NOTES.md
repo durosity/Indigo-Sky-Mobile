@@ -1,4 +1,4 @@
-# Sky Mobile v0.1.74 — Initial Public Release
+# Sky Mobile v2.00.0 — Initial Public Release
 
 Monitor your Sky Mobile account from Indigo Domotics. Track data usage across all your SIMs, watch your piggybank balance, and roll data directly from Indigo actions or automation schedules.
 
