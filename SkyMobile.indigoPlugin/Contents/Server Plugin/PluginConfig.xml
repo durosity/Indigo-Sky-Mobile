@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PluginConfig>
+    <Field type="label" id="pluginInfo">
+        <Label>Sky Mobile plugin by Durosity. See Plugins menu for options.</Label>
+    </Field>
+</PluginConfig>

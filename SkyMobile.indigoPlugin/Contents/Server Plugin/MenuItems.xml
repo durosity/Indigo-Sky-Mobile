@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MenuItems>
+
+    <MenuItem id="aboutPlugin">
+        <Name>About Sky Mobile Plugin...</Name>
+        <CallbackMethod>aboutPlugin</CallbackMethod>
+    </MenuItem>
+
+    <MenuItem id="installBrowser">
+        <Name>Install Headless Browser (first time setup)</Name>
+        <CallbackMethod>installBrowser</CallbackMethod>
+    </MenuItem>
+
+    <MenuItem id="updateCookies">
+        <Name>Update Session Cookies Manually...</Name>
+        <CallbackMethod>updateCookies</CallbackMethod>
+        <ConfigUI>
+            <Field id="instructions" type="label">
+                <Label>To get your session cookies:
+1. Log into sky.com in your browser
+2. Open DevTools (Cmd+Option+I) → Network tab
+3. Reload the page, click any request to skyport.sky.com
+4. In the Headers tab, find the Cookie: header under Request Headers
+5. Copy the entire value and paste it below</Label>
+            </Field>
+            <Field id="accountDeviceId" type="menu">
+                <Label>Sky Account</Label>
+                <List class="indigo.devices" filter="com.durosity.skymobile.skyAccount"/>
+            </Field>
+            <Field id="cookieString" type="textfield">
+                <Label>Cookie Header Value</Label>
+            </Field>
+        </ConfigUI>
+    </MenuItem>
+
+    <MenuItem id="refreshAllAccounts">
+        <Name>Refresh All Accounts Now</Name>
+        <CallbackMethod>refreshAllAccounts</CallbackMethod>
+    </MenuItem>
+
+</MenuItems>

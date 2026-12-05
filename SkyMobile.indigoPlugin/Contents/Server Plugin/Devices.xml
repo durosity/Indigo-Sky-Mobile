@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Devices>
+
+    <Device type="custom" id="skyAccount">
+        <Name>Sky Account</Name>
+        <ConfigUI>
+            <Field id="username" type="textfield">
+                <Label>Username / Email</Label>
+            </Field>
+            <Field id="password" type="textfield" secure="true">
+                <Label>Password</Label>
+            </Field>
+            <Field id="sep1" type="separator"/>
+            <Field id="updateFrequency" type="textfield" defaultValue="15">
+                <Label>Update every (mins)</Label>
+            </Field>
+            <Field id="sep2" type="separator"/>
+            <Field id="twoFactorMode" type="checkbox" defaultValue="false">
+                <Label>2FA Mode (disable auto-login, use manual cookies)</Label>
+            </Field>
+            <Field type="menu" id="logLevel" defaultValue="normal">
+                <Label>Log Level</Label>
+                <List>
+                    <Option value="error">Error</Option>
+                    <Option value="minimal">Minimal</Option>
+                    <Option value="normal">Normal</Option>
+                    <Option value="debug">Debug</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="accountStatus"><ValueType>String</ValueType><TriggerLabel>Account Status</TriggerLabel><ControlPageLabel>Account Status</ControlPageLabel></State>
+            <State id="firstName"><ValueType>String</ValueType><TriggerLabel>First Name</TriggerLabel><ControlPageLabel>First Name</ControlPageLabel></State>
+            <State id="piggyBankBalance"><ValueType>String</ValueType><TriggerLabel>Piggybank Balance</TriggerLabel><ControlPageLabel>Piggybank Balance</ControlPageLabel></State>
+            <State id="piggyBankHasData"><ValueType>Boolean</ValueType><TriggerLabel>Piggybank Has Data to Roll</TriggerLabel><ControlPageLabel>Piggybank Has Data</ControlPageLabel></State>
+            <State id="daysUntilReset"><ValueType>Integer</ValueType><TriggerLabel>Days Until Allowance Reset</TriggerLabel><ControlPageLabel>Days Until Reset</ControlPageLabel></State>
+            <State id="billAmount"><ValueType>String</ValueType><TriggerLabel>Bill Amount</TriggerLabel><ControlPageLabel>Bill Amount</ControlPageLabel></State>
+            <State id="billDueDate"><ValueType>String</ValueType><TriggerLabel>Bill Due Date</TriggerLabel><ControlPageLabel>Bill Due Date</ControlPageLabel></State>
+            <State id="lastUpdated"><ValueType>String</ValueType><TriggerLabel>Last Updated</TriggerLabel><ControlPageLabel>Last Updated</ControlPageLabel></State>
+            <State id="accountId"><ValueType>String</ValueType><TriggerLabel>Account ID</TriggerLabel><ControlPageLabel>Account ID</ControlPageLabel></State>
+            <State id="sessionValid"><ValueType>Boolean</ValueType><TriggerLabel>Session Valid</TriggerLabel><ControlPageLabel>Session Valid</ControlPageLabel></State>
+            <State id="onOffState"><ValueType>Boolean</ValueType><TriggerLabel>On/Off</TriggerLabel><ControlPageLabel>On/Off</ControlPageLabel></State>
+        </States>
+        <UiDisplayStateId>accountStatus</UiDisplayStateId>
+    </Device>
+
+    <Device type="custom" id="skyMobileSim">
+        <Name>Sky Mobile SIM</Name>
+        <ConfigUI>
+            <Field id="accountDeviceId" type="menu" defaultValue="">
+                <Label>Sky Account</Label>
+                <List class="indigo.devices" filter="com.durosity.skymobile.skyAccount"/>
+            </Field>
+            <Field id="sep1" type="separator"/>
+            <Field id="simPlanId" type="menu" defaultValue="">
+                <Label>SIM Plan</Label>
+                <List class="self" method="getSimPlanList" dynamicReload="true"/>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="friendlyName"><ValueType>String</ValueType><TriggerLabel>Friendly Name</TriggerLabel><ControlPageLabel>Name</ControlPageLabel></State>
+            <State id="phoneNumber"><ValueType>String</ValueType><TriggerLabel>Phone Number</TriggerLabel><ControlPageLabel>Phone Number</ControlPageLabel></State>
+            <State id="baseAllowance"><ValueType>String</ValueType><TriggerLabel>Base Allowance</TriggerLabel><ControlPageLabel>Base Allowance</ControlPageLabel></State>
+            <State id="dataUsed"><ValueType>String</ValueType><TriggerLabel>Data Used</TriggerLabel><ControlPageLabel>Data Used</ControlPageLabel></State>
+            <State id="dataUsedMB"><ValueType>Integer</ValueType><TriggerLabel>Data Used (MB)</TriggerLabel><ControlPageLabel>Data Used MB</ControlPageLabel></State>
+            <State id="dataRemaining"><ValueType>String</ValueType><TriggerLabel>Data Remaining</TriggerLabel><ControlPageLabel>Data Remaining</ControlPageLabel></State>
+            <State id="dataRemainingMB"><ValueType>Integer</ValueType><TriggerLabel>Data Remaining (MB)</TriggerLabel><ControlPageLabel>Data Remaining MB</ControlPageLabel></State>
+            <State id="totalDataAvailable"><ValueType>String</ValueType><TriggerLabel>Total Data Available</TriggerLabel><ControlPageLabel>Total Data Available</ControlPageLabel></State>
+            <State id="percentageUsed"><ValueType>Number</ValueType><TriggerLabel>Percentage Used</TriggerLabel><ControlPageLabel>% Used</ControlPageLabel></State>
+            <State id="percentageRemaining"><ValueType>Number</ValueType><TriggerLabel>Percentage Remaining</TriggerLabel><ControlPageLabel>% Remaining</ControlPageLabel></State>
+            <State id="hasLowData"><ValueType>Boolean</ValueType><TriggerLabel>Low Data Warning</TriggerLabel><ControlPageLabel>Low Data</ControlPageLabel></State>
+            <State id="simStatus"><ValueType>String</ValueType><TriggerLabel>SIM Status</TriggerLabel><ControlPageLabel>Status</ControlPageLabel></State>
+            <State id="lastUpdated"><ValueType>String</ValueType><TriggerLabel>Last Updated</TriggerLabel><ControlPageLabel>Last Updated</ControlPageLabel></State>
+            <State id="onOffState"><ValueType>Boolean</ValueType><TriggerLabel>On/Off</TriggerLabel><ControlPageLabel>On/Off</ControlPageLabel></State>
+        </States>
+        <UiDisplayStateId>dataRemaining</UiDisplayStateId>
+    </Device>
+
+</Devices>
